@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="so">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d2b"><title>FURSAD — Tijaabo</title>
+<style>
+:root{--g:#123d2b;--g2:#24764d;--bg:#f3f7f4;--line:#dfe8e1;--muted:#68766e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17251d;font-family:system-ui,Arial,sans-serif}
+header{background:var(--g);color:#fff;padding:18px max(16px,calc((100% - 980px)/2)) 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:28px;font-weight:900;letter-spacing:1px}.tag{font-size:12px;color:#d2e8d9}
+select,button,input,textarea{font:inherit}select,input,textarea{padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+header select{width:auto}.hero{max-width:980px;margin:22px auto 0}.hero h1{font-size:clamp(25px,5vw,36px);margin:0 0 7px}.hero p{color:#d9ebe0}.search{display:flex;gap:8px}.search input{flex:1}
+button{cursor:pointer}.primary{background:#e3f3e8;color:var(--g);border:0;border-radius:10px;padding:12px 16px;font-weight:750}.solid{background:var(--g2);color:white;border:0;border-radius:10px;padding:11px 15px;font-weight:700}.secondary{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+main{max-width:980px;margin:auto;padding:17px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:17px 0 12px}
+.grid,.listings{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.cat,.listing,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px}.cat{text-align:left;min-height:106px}.emoji{font-size:26px;display:block;margin-bottom:7px}.cat b{display:block}.cat small,.muted{color:var(--muted)}
+.panel{margin-top:16px}.listing h3{margin:7px 0 4px}.listing p{margin:4px 0;font-size:14px;color:var(--muted)}.price{font-weight:800;color:var(--g2)}
+form{display:grid;gap:10px}label{font-size:13px;font-weight:700;color:#415248}textarea{min-height:75px}
+.notice{background:#fff8e8;border:1px solid #f0dfb9;border-radius:10px;padding:11px;color:#72551e;font-size:13px}
+.hidden{display:none!important}.nav{position:sticky;bottom:0;background:#ffffffed;border-top:1px solid var(--line);display:flex;justify-content:center;gap:9px;padding:9px}.nav button{border:0;background:transparent;padding:9px 13px;border-radius:9px;color:#405349;font-weight:650}.nav button.active{background:#e4f3e9;color:var(--g)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.status{font-weight:800}.ok{color:#187044}.pending{color:#9a6513}
+@media(max-width:560px){header{padding:15px 15px}.hero{margin-top:18px}.search{flex-direction:column}.nav{gap:0}.nav button{font-size:12px;padding:8px}}
+</style></head>
+<body>
+<header><div class="top"><div><div class="brand">FURSAD</div><div class="tag">Hal meel oo laga helo fursadaha dunida</div></div><select id="lang"><option value="so">🇸🇴 Soomaali</option><option value="en">🇬🇧 English</option><option value="ar">🇸🇦 العربية</option></select></div>
+<div class="hero"><h1>Maxaad maanta raadinaysaa?</h1><p>Guryo, shaqooyin, baabuur, alaabo iyo adeegyo — hal meel.</p><div class="search"><input id="search" placeholder="Raadi fursad, alaab ama adeeg..."><button class="primary" id="searchBtn">Raadi</button></div></div></header>
+<main>
+<section id="home"><div class="head"><h2>Dooro qaybta aad u baahan tahay</h2></div><div class="grid" id="categories"></div><div class="panel"><div class="head"><h2>Fursadaha ugu dambeeyay</h2><button class="secondary" id="showAll">Dhammaan</button></div><div class="listings" id="listings"></div></div></section>
+<section id="post" class="panel hidden"><h2>Ku dar xayeysiis</h2><form id="postForm">
+<label>Qaybta<select id="postCat"></select></label><label>Cinwaanka<input id="postName" required placeholder="Tusaale: Guri kiro ah"></label><label>Qiimaha<input id="postPrice" placeholder="$..."></label><label>Magaalada / Dalka<input id="postCity" placeholder="Hargeysa, Soomaaliya"></label><label>Telefoon / Xiriir<input id="postContact" required></label><label>Faahfaahin<textarea id="postDetails"></textarea></label><button class="solid">Daabac xayeysiiska</button></form><p class="notice">Tijaabo: xayeysiisyadu waxay ku kaydsamayaan browser-kan oo keliya.</p></section>
+<section id="account" class="panel hidden"><h2>Akoonka & lacag-bixinta</h2><p class="muted">Tani waa tijaabada socodka iibka app-ka.</p><div class="panel"><h3>FURSAD — soo dejin / furitaan</h3><p>Qiimaha hadda: <b id="publicPrice">$1.00 USD</b> (hal mar)</p><button class="solid" id="buyBtn">Sii wad lacag-bixinta</button></div>
+<div class="panel hidden" id="checkout"><h3>Lacag ku bixi ZAAD</h3><p>U dir lacagta account-ka hoose:</p><h2 id="checkoutNumber">•••••••••</h2><p>Magaca adeegga: FURSAD (account ku-meel-gaadh ah)</p><p>Lacagta: <b id="checkoutAmount">$1.00 USD</b></p><label>Tixraaca / lambarka macaamilka<input id="txnRef" placeholder="Geli transaction ID-ga ZAAD"></label><button class="solid" id="submitPayment">Gudbi caddeynta lacag-bixinta</button><p class="notice">Lacag-bixintan si toos ah looma xaqiijinayo. Mulkiilaha FURSAD ayaa gacanta ku hubinaya ilaa ZAAD API rasmi ah lagu xiro.</p><div id="paymentResult"></div></div>
+<div class="panel"><h3>Maamulka mulkiilaha</h3><p class="muted">Gelitaanka maamulka waxaa loogu talagalay mulkiilaha oo keliya.</p><button class="secondary" id="adminLogin">Fur maamulka</button></div>
+</section>
+<section id="admin" class="panel hidden"><div class="head"><h2>🔐 Maamulka FURSAD</h2><button class="secondary" id="adminLogout">Ka bax</button></div>
+<div class="notice">Tani waa demo ku kaydsan qalabkaaga. Nooca rasmiga ah wuxuu u baahan yahay server, login ammaan ah iyo xaqiijin mulkiile.</div>
+<div class="panel"><h3>Dejinta lacag-bixinta app-ka</h3><form id="settingsForm"><label>Qiimaha app-ka (USD)<input id="settingPrice" type="number" min="0" step="0.01" required></label><label>Account-ka ZAAD (qarsoodi)<input id="settingZaad" required></label><label>Habka xaqiijinta<select id="verifyMode"><option value="manual">Mulkiilaha ayaa gacanta ku xaqiijinaya</option><option value="demo">Tijaabo — oggolow codsiyada</option></select></label><button class="solid">Kaydi dejimaha</button></form><p class="notice">Account-ka ZAAD waxaa la tusayaa oo keliya bogga checkout-ka qofka bixinaya. Laguma muujinayo bogga hore ama xayeysiisyada.</p></div>
+<div class="panel"><h3>Codsiyada lacag-bixinta</h3><div id="paymentsList"></div></div>
+<div class="panel"><h3>Ku dar qayb cusub</h3><form id="categoryForm"><label>Magaca qaybta<input id="newCatName" required placeholder="Tusaale: Dhakhtar Guri"></label><label>Emoji<input id="newCatEmoji" value="🩺" maxlength="4"></label><button class="solid">Ku dar qaybta</button></form><div id="adminCats" class="listings" style="margin-top:10px"></div></div>
+</section>
+</main>
+<div class="nav"><button class="active" data-page="home">⌂ Hoyga</button><button data-page="post">＋ Ku dar</button><button data-page="account">♙ Akoon</button></div>
+<footer>FURSAD © 2026 · Nooc tijaabo ah</footer>
+<script>
+const $=id=>document.getElementById(id);
+const baseCats=[
+['homes','🏠','Guryo & Kirayn'],['cars','🚗','Baabuur & Kirayn'],['trades','🛠️','Farsamo-yaqaan'],['doctor','🩺','Dhakhtar Guri'],['market','🛍️','Suuq & Alaabo'],['workers','👷','Shaqaale'],['jobs','💼','Shaqooyin & CV'],['transport','🚚','Gaadiid & Rarid'],['hotels','🏨','Hoteello & Hoy'],['food','🍽️','Cunto & Maqaayado'],['farm','🌾','Beeraha & Xoolaha'],['services','💻','Xirfado & Adeegyo'],['land','📍','Dhul & Goobo ganacsi'],['education','🎓','Waxbarasho'],['events','🎉','Xaflado & Munaasabado'],['business','🤝','Fursado Ganacsi']
+];
+const translations={
+so:{head:'Maxaad maanta raadinaysaa?',sub:'Guryo, shaqooyin, baabuur, alaabo iyo adeegyo — hal meel.',search:'Raadi fursad, alaab ama adeeg...',searchBtn:'Raadi',cats:'Dooro qaybta aad u baahan tahay',latest:'Fursadaha ugu dambeeyay',all:'Dhammaan',post:'Ku dar xayeysiis',account:'Akoonka & lacag-bixinta'},
+en:{head:'What are you looking for today?',sub:'Homes, jobs, cars, products and services — all in one place.',search:'Search opportunities, products or services...',searchBtn:'Search',cats:'Choose a category',latest:'Latest opportunities',all:'View all',post:'Post a listing',account:'Account & payments'},
+ar:{head:'ما الذي تبحث عنه اليوم؟',sub:'منازل ووظائف وسيارات ومنتجات وخدمات في مكان واحد.',search:'ابحث عن فرصة أو منتج أو خدمة...',searchBtn:'بحث',cats:'اختر القسم',latest:'أحدث الفرص',all:'عرض الكل',post:'أضف إعلاناً',account:'الحساب والمدفوعات'}
+};
+let cats=JSON.parse(localStorage.getItem('fursad_cats')||'null')||baseCats.map(x=>({id:x[0],emoji:x[1],name:x[2],custom:false}));
+let posts=JSON.parse(localStorage.getItem('fursad_posts_v4')||'[]');
+let payments=JSON.parse(localStorage.getItem('fursad_payments_v4')||'[]');
+let settings=JSON.parse(localStorage.getItem('fursad_settings_v4')||'null')||{price:1,zaad:'638211827',verify:'manual'};
+let lang='so',active='all';
+function save(){localStorage.setItem('fursad_cats',JSON.stringify(cats));localStorage.setItem('fursad_posts_v4',JSON.stringify(posts));localStorage.setItem('fursad_payments_v4',JSON.stringify(payments));localStorage.setItem('fursad_settings_v4',JSON.stringify(settings))}
+function show(page){['home','post','account','admin'].forEach(x=>$(x).classList.toggle('hidden',x!==page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page))}
+function renderCats(){ $('categories').innerHTML=cats.map(c=>`<button class="cat" data-cat="${c.id}"><span class="emoji">${c.emoji}</span><b>${esc(c.name)}</b><small>Eeg fursadaha</small></button>`).join('');$('postCat').innerHTML=cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderPosts()})}
+function renderPosts(){let q=$('search').value.toLowerCase();let arr=posts.filter(p=>(active==='all'||p.cat===active)&&JSON.stringify(p).toLowerCase().includes(q));$('listings').innerHTML=arr.length?arr.map(p=>`<article class="listing"><h3>${esc(p.name)}</h3><div class="price">${esc(p.price)}</div><p>📍 ${esc(p.city)}</p><p>${esc(p.details)}</p><p>☎ ${esc(p.contact)}</p></article>`).join(''):'<p class="muted">Weli xayeysiis lama gelin.</p>'}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderSettings(){ $('settingPrice').value=settings.price;$('settingZaad').value=settings.zaad;$('verifyMode').value=settings.verify;$('publicPrice').textContent='$'+Number(settings.price).toFixed(2)+' USD';$('checkoutNumber').textContent=settings.zaad;$('checkoutAmount').textContent='$'+Number(settings.price).toFixed(2)+' USD';}
+function renderAdmin(){renderSettings();$('paymentsList').innerHTML=payments.length?payments.map((p,i)=>`<article class="listing"><b>${esc(p.ref)}</b><p>Taariikh: ${esc(p.date)}</p><p>Xaalad: <span class="status ${p.status==='La xaqiijiyey'?'ok':'pending'}">${esc(p.status)}</span></p>${p.status!=='La xaqiijiyey'?`<button class="secondary" data-approve="${i}">Xaqiiji lacagta</button>`:''}</article>`).join(''):'<p class="muted">Weli codsi lacag-bixin ma jiro.</p>';document.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>{payments[Number(b.dataset.approve)].status='La xaqiijiyey';save();renderAdmin()});$('adminCats').innerHTML=cats.map((c,i)=>`<article class="listing">${esc(c.emoji)} ${esc(c.name)} ${c.custom?`<button class="secondary" data-remove="${i}">Tirtir</button>`:''}</article>`).join('');document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{cats.splice(Number(b.dataset.remove),1);save();renderCats();renderAdmin()})}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>show(b.dataset.page));
+$('searchBtn').onclick=renderPosts;$('search').oninput=renderPosts;$('showAll').onclick=()=>{active='all';$('search').value='';renderPosts()};
+$('postForm').onsubmit=e=>{e.preventDefault();posts.unshift({cat:$('postCat').value,name:$('postName').value,price:$('postPrice').value,city:$('postCity').value,contact:$('postContact').value,details:$('postDetails').value});save();e.target.reset();renderPosts();show('home');alert('Xayeysiiska waxaa lagu kaydiyey qalabkan tijaabada ah.')};
+$('buyBtn').onclick=()=>{$('checkout').classList.remove('hidden');renderSettings()};
+$('submitPayment').onclick=()=>{let ref=$('txnRef').value.trim();if(!ref){alert('Fadlan geli tixraaca lacag-bixinta.');return}let p={ref,date:new Date().toLocaleString(),status:'Sugaya xaqiijinta'};payments.unshift(p);save();$('paymentResult').innerHTML='<p class="status pending">Codsiga waa la gudbiyey; sug xaqiijinta mulkiilaha.</p>';if(settings.verify==='demo'){payments[0].status='La xaqiijiyey (demo)';save();$('paymentResult').innerHTML='<p class="status ok">Tijaabo: codsiga waa la oggolaaday.</p>'}};
+$('adminLogin').onclick=()=>{let pin=prompt('Geli furaha maamulka ee tijaabada. Default: FURSAD-OWNER-2026');if(pin==='FURSAD-OWNER-2026'){show('admin');renderAdmin()}else if(pin!==null)alert('Furaha waa khalad.')};
+$('adminLogout').onclick=()=>show('account');
+$('settingsForm').onsubmit=e=>{e.preventDefault();settings={price:Math.max(0,Number($('settingPrice').value)),zaad:$('settingZaad').value.trim(),verify:$('verifyMode').value};save();renderSettings();alert('Dejimaha waa la kaydiyey qalabkan.')};
+$('categoryForm').onsubmit=e=>{e.preventDefault();let name=$('newCatName').value.trim();if(!name)return;cats.push({id:'custom_'+Date.now(),emoji:$('newCatEmoji').value||'📌',name,custom:true});save();renderCats();renderAdmin();e.target.reset();$('newCatEmoji').value='🩺';alert('Qaybta cusub waa lagu daray.')};
+$('lang').onchange=e=>{lang=e.target.value;let t=translations[lang]||translations.en;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':lang==='ur'?'rtl':'ltr';$('headline').textContent=t.head;$('subhead').textContent=t.sub;$('search').placeholder=t.search;$('searchBtn').textContent=t.searchBtn};
+renderCats();renderPosts();renderSettings();
+</script></body></html>
